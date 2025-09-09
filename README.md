@@ -1,1 +1,1 @@
-# CS490-Front-End
+# CS490-Frontend
