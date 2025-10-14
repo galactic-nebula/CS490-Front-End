@@ -1,0 +1,58 @@
+<html>
+<title>FilmRental</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<ul class="navbar">
+  <li><a href="main.html">Home</a></li>
+  <li><a href="films.html">Films</a></li>
+  <li><a href="actors.html">Actors</a></li>
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="active">Store</a>
+    <div class="dropdown-content">
+      <a href="inventory.html">Inventory</a>
+      <a class="active" href="customers.html">Customers</a>
+      <a href="rentals.html">Rentals</a>
+    </div>
+  </li>
+</ul>
+
+<body>
+  <div class="info">
+    {% if info | length != 0 %}
+    <table id="res">
+      {% for i in info %}
+        {% for x in i %}
+      <tr>
+        <td>{{ x }}</td>
+      </tr>
+        {% endfor %}
+      {% endfor %}
+    </table>
+    {% else %}
+    <div id="res">No results.</div>
+    {% endif %}
+  </div>
+<div class="edits">
+  <a href="customer_edit.html?id={{id}}"><button id="edit">Edit</button></a>
+  <a href="customer_edit.html?delete={{id}}"><button id="del">Delete</button></a>
+</div>
+  <div class="results">
+    {% if results | length != 0 %}
+    <table id="res">
+      {% for i in results %}
+      <tr>
+        {% for x in i %}
+        <td>{{ x }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <div id="res">No results.</div>
+    {% endif %}
+  </div>
+
+</div>
+</body>
+
+</html>
