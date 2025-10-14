@@ -15,7 +15,13 @@
     </div>
   </li>
 </ul>
-
+{% with messages = get_flashed_messages()%}
+{% if messages%}
+    {% for message in messages%}
+    <p>{{message}}</p>
+    {%endfor%}
+    {%endif%}
+    {%endwith%}
   <div id="fsearch">
     <form method="post" action="?page=1">
       <input type="search" id="filmsearch" name="search">
@@ -30,7 +36,7 @@
         {% for x in i %}
         <td>{{ x }}</td>
         {% endfor %}
-        <td><button>Rent</button></td>
+        <td><a href="rental_edit.html?fid={{i[0]}}"><button>Rent</button></a></td>
       </tr>
       {% endfor %}
     </table>

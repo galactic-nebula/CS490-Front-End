@@ -17,6 +17,9 @@
 </ul>
 
 <body>
+<div class="edits">
+  <a href="customers.html"><button id="back">Back</button></a>
+</div>
   <div class="info">
     {% if info | length != 0 %}
     <table id="res">
@@ -43,6 +46,11 @@
       <tr>
         {% for x in i %}
         <td>{{ x }}</td>
+        {% if x == None %}
+            <td><a href="customer_edit.html?ret={{i[0]}}?cust={{id}}"><button>Return</button></a></td>
+        {% else %}
+            <td></td>
+        {% endif %}
         {% endfor %}
       </tr>
       {% endfor %}
