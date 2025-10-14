@@ -1,0 +1,401 @@
+<html>
+<title>FilmRental</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<!--<button><a href="main.html">Home</a></button>
+  <button><a href="films.html">Films</a></button>
+  <button><a href="actors.html">Actors</a></button>
+  <button class="dropbtn">Store</button>
+  <div class="dropdown-content">
+    <a href="inventory.html">Inventory</a>
+    <a href="customers.html">Customers</a>
+    <a href="rentals.html">Rentals</a>
+  </div>
+ inventory, customers, rentals-->
+
+<ul class="navbar">
+  <li><a class="active" href="main.html">Home</a></li>
+  <li><a href="films.html">Films</a></li>
+  <li><a href="actors.html">Actors</a></li>
+  <li class="dropdown">
+    <a href="javascript:void(0)">Store</a>
+    <div class="dropdown-content">
+      <a href="inventory.html">Inventory</a>
+      <a href="customers.html">Customers</a>
+      <a href="rentals.html">Rentals</a>
+    </div>
+  </li>
+</ul>
+
+<div>
+  <table id="main">
+    <thead>
+      <th>Films</th>
+    </thead>
+    <!-- <tr>
+          {% for x in range(5) %}
+            {% for i in films %}
+                <td class="ibtn" href="#info">{{ i[x] }}</td>
+                <div id="info" class="modal">
+                  <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <p>Category: {{i[x+1]}}</p>
+                    <p>Description: {{i[x+2]}}</p>
+                </div>
+            {% endfor %}
+          {% endfor %}
+          </tr>-->
+    <tbody>
+      <td class="ibtn" href="#info1">
+        <p>{{films[0][0]}}</p>
+
+        <div id="info1" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Category: {{films[0][1]}}</p>
+            <p>Description: {{films[0][2]}}</p>
+          </div>
+
+        </div>
+      </td>
+      <td class="ibtn" href="#info2">
+        <p>{{films[1][0]}}</p>
+
+        <div id="info2" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Category: {{films[1][1]}}</p>
+            <p>Description: {{films[1][2]}}</p>
+          </div>
+
+        </div>
+      </td>
+      <td class="ibtn" href="#info3">
+        <p>{{films[2][0]}}</p>
+
+        <div id="info3" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Category: {{films[2][1]}}</p>
+            <p>Description: {{films[2][2]}}</p>
+          </div>
+
+        </div>
+      </td>
+      <td class="ibtn" href="#info4">
+        <p>{{films[3][0]}}</p>
+        <div id="info4" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Category: {{films[3][1]}}</p>
+            <p>Description: {{films[3][2]}}</p>
+          </div>
+
+        </div>
+      </td>
+      <td class="ibtn" href="#info5">
+        <p>{{films[4][0]}}</p>
+        <br>
+        <div id="info5" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Category: {{films[4][1]}}</p>
+            <p>Description: {{films[4][2]}}</p>
+          </div>
+
+        </div>
+      </td>
+    </tbody>
+  </table>
+</div>
+
+<div>
+  <table id="main">
+    <thead>
+      <th>Actors</th>
+    </thead>
+    <tbody>
+      <td class="ibtn" href="#info6">
+        <p>{{ actors[0][0] }} {{ actors[0][1] }}</p>
+        <br>
+        <div id="info6" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <ol>
+              <h5>Top 5 Films</h5>
+              <li>
+                {{ actors_top[0][0][0] }}
+                <ul>
+                  <li>{{ actors_top[0][0][1] }}</li>
+                  <li>{{ actors_top[0][0][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[0][1][0] }}
+                <ul>
+                  <li>{{ actors_top[0][1][1] }}</li>
+                  <li>{{ actors_top[0][1][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[0][2][0] }}
+                <ul>
+                  <li>{{ actors_top[0][2][1] }}</li>
+                  <li>{{ actors_top[0][2][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[0][3][0] }}
+                <ul>
+                  <li>{{ actors_top[0][3][1] }}</li>
+                  <li>{{ actors_top[0][3][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[0][4][0] }}
+                <ul>
+                  <li>{{ actors_top[0][4][1] }}</li>
+                  <li>{{ actors_top[0][4][2] }}</li>
+                </ul>
+              </li>
+            </ol>
+
+          </div>
+
+        </div>
+      </td>
+      <td class="ibtn" href="#info7">
+        <p>{{ actors[1][0] }} {{ actors[1][1] }}</p>
+        <br>
+        <div id="info7" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <ol>
+              <h5>Top 5 Films</h5>
+              <li>
+                {{ actors_top[1][0][0] }}
+                <ul>
+                  <li>{{ actors_top[1][0][1] }}</li>
+                  <li>{{ actors_top[1][0][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[1][1][0] }}
+                <ul>
+                  <li>{{ actors_top[1][1][1] }}</li>
+                  <li>{{ actors_top[1][1][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[1][2][0] }}
+                <ul>
+                  <li>{{ actors_top[1][2][1] }}</li>
+                  <li>{{ actors_top[1][2][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[1][3][0] }}
+                <ul>
+                  <li>{{ actors_top[1][3][1] }}</li>
+                  <li>{{ actors_top[1][3][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[1][4][0] }}
+                <ul>
+                  <li>{{ actors_top[1][4][1] }}</li>
+                  <li>{{ actors_top[1][4][2] }}</li>
+                </ul>
+              </li>
+            </ol>
+
+          </div>
+        </div>
+      </td>
+      <td class="ibtn" href="#info8">
+        <p>{{ actors[2][0] }} {{ actors[2][1] }}</p>
+        <br>
+        <div id="info8" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <ol>
+              <h5>Top 5 Films</h5>
+              <li>
+                {{ actors_top[2][0][0] }}
+                <ul>
+                  <li>{{ actors_top[2][0][1] }}</li>
+                  <li>{{ actors_top[2][0][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[2][1][0] }}
+                <ul>
+                  <li>{{ actors_top[2][1][1] }}</li>
+                  <li>{{ actors_top[2][1][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[2][2][0] }}
+                <ul>
+                  <li>{{ actors_top[2][2][1] }}</li>
+                  <li>{{ actors_top[2][2][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[2][3][0] }}
+                <ul>
+                  <li>{{ actors_top[2][3][1] }}</li>
+                  <li>{{ actors_top[2][3][2] }}</li>
+                </ul>
+              </li>
+              <li>
+                {{ actors_top[2][4][0] }}
+                <ul>
+                  <li>{{ actors_top[2][4][1] }}</li>
+                  <li>{{ actors_top[2][4][2] }}</li>
+                </ul>
+              </li>
+            </ol>
+
+          </div>
+        </div>
+</div>
+</td>
+<td class="ibtn" href="#info9">
+  <p>{{ actors[3][0] }} {{ actors[3][1] }}</p>
+  <br>
+  <div id="info9" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <ol>
+        <h5>Top 5 Films</h5>
+        <li>
+          {{ actors_top[3][0][0] }}
+          <ul>
+            <li>{{ actors_top[3][0][1] }}</li>
+            <li>{{ actors_top[3][0][2] }}</li>
+          </ul>
+        </li>
+        <li>
+          {{ actors_top[3][1][0] }}
+          <ul>
+            <li>{{ actors_top[3][1][1] }}</li>
+            <li>{{ actors_top[3][1][2] }}</li>
+          </ul>
+        </li>
+        <li>
+          {{ actors_top[3][2][0] }}
+          <ul>
+            <li>{{ actors_top[3][2][1] }}</li>
+            <li>{{ actors_top[3][2][2] }}</li>
+          </ul>
+        </li>
+        <li>
+          {{ actors_top[3][3][0] }}
+          <ul>
+            <li>{{ actors_top[3][3][1] }}</li>
+            <li>{{ actors_top[3][3][2] }}</li>
+          </ul>
+        </li>
+        <li>
+          {{ actors_top[3][4][0] }}
+          <ul>
+            <li>{{ actors_top[3][4][1] }}</li>
+            <li>{{ actors_top[3][4][2] }}</li>
+          </ul>
+        </li>
+      </ol>
+
+    </div>
+  </div>
+</td>
+<td class="ibtn" href="#info10">
+  <p>{{ actors[4][0] }} {{ actors[4][1] }}</p>
+  <br>
+  <div id="info10" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <ol>
+        <h5>Top 5 Films</h5>
+        <li>
+          {{ actors_top[4][0][0] }}
+          <ul>
+            <li>{{ actors_top[4][0][1] }}</li>
+            <li>{{ actors_top[4][0][2] }}</li>
+          </ul>
+        </li>
+        <li>
+          {{ actors_top[4][1][0] }}
+          <ul>
+            <li>{{ actors_top[4][1][1] }}</li>
+            <li>{{ actors_top[4][1][2] }}</li>
+          </ul>
+        </li>
+        <li>
+          {{ actors_top[4][2][0] }}
+          <ul>
+            <li>{{ actors_top[4][2][1] }}</li>
+            <li>{{ actors_top[4][2][2] }}</li>
+          </ul>
+        </li>
+        <li>
+          {{ actors_top[4][3][0] }}
+          <ul>
+            <li>{{ actors_top[4][3][1] }}</li>
+            <li>{{ actors_top[4][3][2] }}</li>
+          </ul>
+        </li>
+        <li>
+          {{ actors_top[4][4][0] }}
+          <ul>
+            <li>{{ actors_top[4][4][1] }}</li>
+            <li>{{ actors_top[4][4][2] }}</li>
+          </ul>
+        </li>
+      </ol>
+
+    </div>
+
+  </div>
+</td>
+</tbody>
+</table>
+</div>
+<script>
+  var btn = document.querySelectorAll("td.ibtn");
+
+  // All page modals
+  var modals = document.querySelectorAll('.modal');
+
+  // Get the <span> element that closes the modal
+  var spans = document.getElementsByClassName("close");
+
+  // When the user clicks the button, open the modal
+  for (var i = 0; i < btn.length; i++) {
+    btn[i].onclick = function (e) {
+      e.preventDefault();
+      modal = document.querySelector(e.target.getAttribute("href"));
+      modal.style.display = "block";
+    }
+  }
+
+  // When the user clicks on <span> (x), close the modal
+  for (var i = 0; i < spans.length; i++) {
+    spans[i].onclick = function () {
+      for (var index in modals) {
+        if (typeof modals[index].style !== 'undefined') modals[index].style.display = "none";
+      }
+    }
+  }
+
+  // When the user clicks anywhere outside of the modal, close it
+  window.onclick = function (event) {
+    if (event.target.classList.contains('modal')) {
+      for (var index in modals) {
+        if (typeof modals[index].style !== 'undefined') modals[index].style.display = "none";
+      }
+    }
+  }
+</script>
+
+
+</html>

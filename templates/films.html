@@ -1,0 +1,60 @@
+<html>
+<title>FilmRental</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<ul class="navbar">
+  <li><a href="main.html">Home</a></li>
+  <li><a class="active" href="films.html">Films</a></li>
+  <li><a href="actors.html">Actors</a></li>
+  <li class="dropdown">
+    <a href="javascript:void(0)">Store</a>
+    <div class="dropdown-content">
+      <a href="inventory.html">Inventory</a>
+      <a href="customers.html">Customers</a>
+      <a href="rentals.html">Rentals</a>
+    </div>
+  </li>
+</ul>
+
+  <div id="fsearch">
+    <form method="post" action="?page=1">
+      <input type="search" id="filmsearch" name="search">
+      <input type="submit" value="🔍︎">
+    </form>
+  </div>
+  <div class="results">
+    {% if results | length != 0 %}
+    <table id="res">
+      {% for i in results %}
+      <tr>
+        {% for x in i %}
+        <td>{{ x }}</td>
+        {% endfor %}
+        <td><button>Rent</button></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <div id="res">No search results.</div>
+    {% endif %}
+  </div>
+<div class="container">
+  <div class="pagination">
+    {% if page == 1 %}
+    <a href="?page={{prev}}" class="disabled">&laquo;</a>
+    <a class="active" href="?page={{page}}">{{page}}</a>
+    {% else %}
+    <a href="?page={{prev}}">&laquo;</a>
+    <a href="?page={{prev}}">{{prev}}</a>
+    <a class="active" href="?page={{page}}">{{page}}</a>
+    {% endif %}
+    {% if total > page %}
+    <a href="?page={{next}}">{{next}}</a>
+    <a href="?page={{next}}">&raquo;</a>
+    {% else %}
+    <a href="?page={{next}}" class="disabled">&raquo;</a>
+    {% endif %}
+  </div>
+</div>
+
+</html>
