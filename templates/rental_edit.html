@@ -1,0 +1,66 @@
+<html>
+<title>FilmRental</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<ul class="navbar">
+  <li><a href="main.html">Home</a></li>
+  <li><a href="films.html">Films</a></li>
+  <li><a href="actors.html">Actors</a></li>
+  <li class="dropdown">
+    <a href="javascript:void(0)">Store</a>
+    <div class="dropdown-content">
+      <a href="inventory.html">Inventory</a>
+      <a class="active" href="customers.html">Customers</a>
+      <a href="rentals.html" class="active">Rentals</a>
+    </div>
+  </li>
+</ul>
+
+<body>
+  <div class="edits">
+  <a href="films.html"><button id="back">Back</button></a>
+</div>
+  <div id="csearch">
+    <form method="post" action="?fid={{fid}}?page=1">
+      <input type="search" id="custsearch" name="search">
+      <input type="submit" value="🔍︎">
+    </form>
+  </div>
+  <div class="results">
+    {% if results | length != 0 %}
+    <table id="res">
+      {% for i in results %}
+      <tr>
+        <td><a href="rental_edit.html?fid={{fid}}?id={{i[0]}}"><button id="cust" name="{{i[0]}}">Rent To</button></a></td>
+        {% for x in i %}
+        <td>{{ x }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <div id="res">No search results.</div>
+    {% endif %}
+  </div>
+<div class="container">
+<div class="pagination">
+  {% if page == 1 %}
+    <a href="?page={{prev}}" class="disabled">&laquo;</a>
+    <a class="active" href="?page={{page}}">{{page}}</a>
+  {% else %}
+    <a href="?page={{prev}}">&laquo;</a>
+    <a href="?page={{prev}}">{{prev}}</a>
+    <a class="active" href="?page={{page}}">{{page}}</a>  
+  {% endif %}
+  {% if total > page %}
+    <a href="?page={{next}}">{{next}}</a>
+    <a href="?page={{next}}">&raquo;</a>
+  {% else %}
+    <a href="?page={{next}}" class="disabled">&raquo;</a>
+  {% endif %}
+</div> 
+
+  
+</body>
+
+</html>

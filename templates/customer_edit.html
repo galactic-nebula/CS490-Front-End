@@ -17,46 +17,19 @@
 </ul>
 
 <body>
+  <div class="edits">
+  <a href="customer_details.html?id={{id}}"><button id="back">Back</button></a>
+</div>
   <form method="post">
-      <input type="search" id="filmsearch" name="search">
-      <input type="submit" value="🔍︎">
+      {% for x, y in info.items() %}
+        <label for="{{x}}">{{x|capitalize}}:</label>
+        <input type="text" size="32" value="{{y}}" name="{{x}}" /> <br>
+      {% endfor %}      
+      <input type="submit" value="Submit Changes">
   </form>
-  <div class="info">
-    {% if info | length != 0 %}
-    <table id="res">
-      {% for i in info %}
-        {% for x in i %}
-      <tr>
-        <td>{{ x }}</td>
-      </tr>
-        {% endfor %}
-      {% endfor %}
-    </table>
-    {% else %}
-    <div id="res">No results.</div>
-    {% endif %}
-  </div>
-<div class="edits">
-  <a href="customer_edit.html?id={{id}}"><button id="edit">Edit</button></a>
-  <a href="customer_edit.html?delete={{id}}"><button id="del">Delete</button></a>
-</div>
-  <div class="results">
-    {% if results | length != 0 %}
-    <table id="res">
-      {% for i in results %}
-      <tr>
-        {% for x in i %}
-        <td>{{ x }}</td>
-        {% endfor %}
-      </tr>
-      {% endfor %}
-    </table>
-    {% else %}
-    <div id="res">No results.</div>
-    {% endif %}
-  </div>
+  
 
-</div>
+  
 </body>
 
 </html>
